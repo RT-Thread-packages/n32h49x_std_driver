@@ -189,6 +189,9 @@ typedef enum
 #define FLASH_OB2_FLASHBOOT_SET             ((uint8_t)0x08U) /* Main flash forward section boot */
 #define FLASH_OB2_FLASHBOOT_CLR             ((uint8_t)0x00U) /* Main flash back part boot */
 
+#define FLASH_OB2_DAC_SET                   ((uint8_t)0x10U) /* System reset, DAC voltage value maintained */
+#define FLASH_OB2_DAC_CLR                   ((uint8_t)0x00U) /* System reset, DAC voltage value not maintained */
+
 #define BOR_LEVEL_1_6V                      ((uint8_t)0x00U) /* Reset level threshold 1.6V (Up 1.66V / Down 1.62V) */
 #define BOR_LEVEL_2_0V                      ((uint8_t)0x01U) /* Reset level threshold 2.0V (Up 2.1V / Down 2.0V) */
 #define BOR_LEVEL_2_2V                      ((uint8_t)0x02U) /* Reset level threshold 2.2V (Up 2.3V / Down 2.2V) */
@@ -345,9 +348,10 @@ FLASH_STS FLASH_EraseOB(void);
 FLASH_STS FLASH_ProgramOB_RRDC(uint32_t option_byte_rpd1, uint32_t option_byte_rpd2, \
                                uint32_t option_byte_DBANK,uint32_t option_byte_CCMSRAM);
 FLASH_STS FLASH_ProgramOB_U1U2(uint32_t option_byte_iwdg, uint32_t option_byte_stop,\
-                               uint32_t option_byte_stdby, uint32_t option_byte_iwdg_stop, uint32_t option_byte_iwdg_stdby,\
-                               uint32_t option_byte_iwdg_sleep,uint32_t option_byte2_nBOOT0, uint32_t option_byte2_nBOOT1,\
-                               uint32_t option_byte2_nSWBOOT0, uint32_t option_byte2_FlashBoot,uint32_t option_byte2_BOR);
+    uint32_t option_byte_stdby, uint32_t option_byte_iwdg_stop, uint32_t option_byte_iwdg_stdby,\
+    uint32_t option_byte_iwdg_sleep,uint32_t option_byte2_nBOOT0, uint32_t option_byte2_nBOOT1,\
+    uint32_t option_byte2_nSWBOOT0, uint32_t option_byte2_FlashBoot,uint32_t option_byte2_DAC,\
+    uint32_t option_byte2_BOR);
 FLASH_STS FLASH_EnWriteProtection(uint32_t FLASH_Pages);
 FLASH_STS FLASH_ProgramOB_Data(uint32_t option_byte_data0, uint32_t option_byte_data1,\
                                uint32_t option_byte_data2, uint32_t option_byte_data3);

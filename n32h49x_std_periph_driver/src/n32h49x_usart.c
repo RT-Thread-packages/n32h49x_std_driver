@@ -65,10 +65,12 @@
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\return  none
 **/
 void USART_DeInit(USART_Module* USARTx)
@@ -127,10 +129,12 @@ void USART_DeInit(USART_Module* USARTx)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   USART_InitStruct (The input parameters must be the following values):
 *\*\          - buad_rate :
 *\*\            - (((buad_rate) > 0) && ((buad_rate) < 0x00E4E1C0))
@@ -290,6 +294,7 @@ void USART_StructInit(USART_InitType* USART_InitStruct)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\param   USART_ClockInitStruct (The input parameters must be the following values):
 *\*\          - Clock :
 *\*\            - USART_CLK_DISABLE
@@ -353,10 +358,12 @@ void USART_ClockStructInit(USART_ClockInitType* USART_ClockInitStruct)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   Cmd (The input parameters must be the following values):
 *\*\          - ENABLE
 *\*\          - DISABLE
@@ -385,10 +392,12 @@ void USART_Enable(USART_Module* USARTx, FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   USART_INT (The input parameters must be the following values):
 *\*\          - USART_INT_PEF   Parity Error interrupt
 *\*\          - USART_INT_TXC   Transmission complete interrupt
@@ -455,10 +464,12 @@ void USART_ConfigInt(USART_Module* USARTx, uint32_t USART_INT, FunctionalState C
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   USART_DMAReq (The input parameters must be the following values):
 *\*\          - USART_DMAREQ_TX USART DMA transmit request
 *\*\          - USART_DMAREQ_RX USART DMA receive request
@@ -491,10 +502,12 @@ void USART_EnableDMA(USART_Module* USARTx, uint32_t USART_DMAReq, FunctionalStat
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   USART_Addr (The input parameters must be the following values):
 *\*\          - (((USART_Addr)>=0x00)&&((USART_Addr)<0x10))
 *\*\return  none
@@ -516,10 +529,12 @@ void USART_SetAddr(USART_Module* USARTx, uint8_t USART_Addr)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   USART_WakeUpMode (The input parameters must be the following values):
 *\*\          - USART_WUM_IDLELINE WakeUp by an idle line detection
 *\*\          - USART_WUM_ADDRMASK WakeUp by an address mark
@@ -540,10 +555,12 @@ void USART_ConfigWakeUpMode(USART_Module* USARTx, uint32_t USART_WakeUpMode)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   Cmd (The input parameters must be the following values):
 *\*\          - ENABLE
 *\*\          - DISABLE
@@ -572,10 +589,12 @@ void USART_EnableRcvWakeUp(USART_Module* USARTx, FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   USART_LINBreakDetectLength (The input parameters must be the following values):
 *\*\          - USART_LINBDL_10B 10-bit break detection
 *\*\          - USART_LINBDL_11B 11-bit break detection
@@ -596,10 +615,12 @@ void USART_ConfigLINBreakDetectLength(USART_Module* USARTx, uint32_t USART_LINBr
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   Cmd (The input parameters must be the following values):
 *\*\          - ENABLE
 *\*\          - DISABLE
@@ -627,10 +648,12 @@ void USART_EnableLIN(USART_Module* USARTx, FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   Data :
 *\*\          - the data to transmit
 *\*\return  none
@@ -649,10 +672,12 @@ void USART_SendData(USART_Module* USARTx, uint32_t Data)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\return  none
 **/
 uint32_t USART_ReceiveData(USART_Module* USARTx)
@@ -669,10 +694,12 @@ uint32_t USART_ReceiveData(USART_Module* USARTx)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\return  none
 **/
 void USART_SendBreak(USART_Module* USARTx)
@@ -690,6 +717,7 @@ void USART_SendBreak(USART_Module* USARTx)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\param   USART_GuardTime:
 *\*\          - specifies the guard time
 *\*\return  none
@@ -710,10 +738,12 @@ void USART_SetGuardTime(USART_Module* USARTx, uint8_t USART_GuardTime)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   USART_Prescaler:
 *\*\          - specifies the prescaler clock
 *\*\return  none
@@ -734,6 +764,7 @@ void USART_SetPrescaler(USART_Module* USARTx, uint8_t USART_Prescaler)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\param   Cmd (The input parameters must be the following values):
 *\*\          - ENABLE
 *\*\          - DISABLE
@@ -761,6 +792,7 @@ void USART_EnableSmartCard(USART_Module* USARTx, FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\param   Cmd (The input parameters must be the following values):
 *\*\          - ENABLE
 *\*\          - DISABLE
@@ -789,10 +821,12 @@ void USART_SetSmartCardNACK(USART_Module* USARTx, FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   Cmd (The input parameters must be the following values):
 *\*\          - ENABLE
 *\*\          - DISABLE
@@ -821,10 +855,12 @@ void USART_EnableHalfDuplex(USART_Module* USARTx, FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   USART_IrDAMode (The input parameters must be the following values):
 *\*\          - USART_IRDAMODE_LOWPPWER
 *\*\          - USART_IRDAMODE_NORMAL
@@ -845,10 +881,12 @@ void USART_ConfigIrDAMode(USART_Module* USARTx, uint32_t USART_IrDAMode)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   Cmd (The input parameters must be the following values):
 *\*\          - ENABLE
 *\*\          - DISABLE
@@ -877,10 +915,12 @@ void USART_EnableIrDA(USART_Module* USARTx, FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   USART_FLAG (The input   parameters must be the following values):
 *\*\          - USART_FLAG_FELOSE   Received Data FE Error Discard Flag
 *\*\          - USART_FLAG_NELOSE   Received Data NE Error Discard Flag
@@ -929,10 +969,12 @@ FlagStatus USART_GetFlagStatus(USART_Module* USARTx, uint32_t USART_FLAG)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   USART_FLAG (The input   parameters must be the following values):
 *\*\          - USART_FLAG_FELOSE   Received Data FE Error Discard Flag
 *\*\          - USART_FLAG_NELOSE   Received Data NE Error Discard Flag
@@ -978,10 +1020,12 @@ void USART_ClrFlag(USART_Module* USARTx, uint32_t USART_FLAG)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\return  none
 **/
 void USART_ClrRTOFlag(USART_Module* USARTx)
@@ -1001,10 +1045,12 @@ void USART_ClrRTOFlag(USART_Module* USARTx)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   USART_INT (The input parameters must be the following values):
 *\*\          - USART_INT_PEF   Parity Error interrupt
 *\*\          - USART_INT_TXC   Transmission complete interrupt
@@ -1071,10 +1117,12 @@ INTStatus USART_GetIntStatus(USART_Module* USARTx, uint32_t USART_INT)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param  Cmd:(The input parameters must be the following values)
 *\*\          - ENABLE
 *\*\          - DISABLE 
@@ -1100,11 +1148,13 @@ void USART_IdleFrameSet(USART_Module* USARTx,FunctionalState Cmd)
 *\*\          - USART1
 *\*\          - USART2
 *\*\          - USART3
-*\*\          - USART4
+*\*\          - USART9
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param  Cmd:(The input parameters must be the following values)
 *\*\          - ENABLE
 *\*\          - DISABLE 
@@ -1131,10 +1181,12 @@ void USART_PinSwapSet(USART_Module* USARTx,FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param  Time:(The input parameters must be the following values)
 *\*\          - 0x01 ~ 0x1F
 *\*\return  none
@@ -1154,10 +1206,12 @@ void USART_CfgDriverAssertTime(USART_Module* USARTx,uint32_t Time)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param  Time:(The input parameters must be the following values)
 *\*\          - 0x01 ~ 0x1F
 *\*\return  none
@@ -1177,10 +1231,12 @@ void USART_CfgDriverdeassertTime(USART_Module* USARTx,uint32_t Time)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param  Cmd:(The input parameters must be the following values)
 *\*\          - ENABLE
 *\*\          - DISABLE 
@@ -1207,10 +1263,12 @@ void USART_DriverPolaritySet(USART_Module* USARTx,FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param  Cmd:(The input parameters must be the following values)
 *\*\          - ENABLE
 *\*\          - DISABLE 
@@ -1237,10 +1295,12 @@ void USART_DriverModeSet(USART_Module* USARTx,FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param  Cmd:(The input parameters must be the following values)
 *\*\          - ENABLE
 *\*\          - DISABLE 
@@ -1267,10 +1327,12 @@ void USART_FEFDiscardSet(USART_Module* USARTx,FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param  Cmd:(The input parameters must be the following values)
 *\*\          - ENABLE
 *\*\          - DISABLE 
@@ -1297,10 +1359,12 @@ void USART_NEFDiscardSet(USART_Module* USARTx,FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param  Cmd:(The input parameters must be the following values)
 *\*\          - ENABLE
 *\*\          - DISABLE 
@@ -1327,10 +1391,12 @@ void USART_PEFDiscardSet(USART_Module* USARTx,FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param  Cmd:(The input parameters must be the following values)
 *\*\          - ENABLE
 *\*\          - DISABLE 
@@ -1357,10 +1423,12 @@ void USART_RTOSet(USART_Module* USARTx,FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\return  0x00~0x08
 **/
 uint32_t USART_GetTxFIFO_Num(USART_Module* USARTx)
@@ -1377,10 +1445,12 @@ uint32_t USART_GetTxFIFO_Num(USART_Module* USARTx)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\return  0x00~0x08
 **/
 uint32_t USART_GetRxFIFO_Num(USART_Module* USARTx)
@@ -1397,10 +1467,12 @@ uint32_t USART_GetRxFIFO_Num(USART_Module* USARTx)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   threshold (The input parameters must be the following values):
 *\*\          - USART_FIFO_DEEP1
 *\*\          - USART_FIFO_DEEP2
@@ -1425,10 +1497,12 @@ void USART_CfgRxFIFOThreshold(USART_Module* USARTx,uint32_t threshold)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param   threshold (The input parameters must be the following values):
 *\*\          - USART_FIFO_DEEP1
 *\*\          - USART_FIFO_DEEP2
@@ -1453,10 +1527,12 @@ void USART_CfgTxFIFOThreshold(USART_Module* USARTx,uint32_t threshold)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\return  none
 **/
 void USART_ClrFIFO(USART_Module* USARTx)
@@ -1473,10 +1549,12 @@ void USART_ClrFIFO(USART_Module* USARTx)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param  Cmd:(The input parameters must be the following values)
 *\*\          - ENABLE
 *\*\          - DISABLE 
@@ -1503,10 +1581,12 @@ void USART_FIFOModeSet(USART_Module* USARTx,FunctionalState Cmd)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param  Width:(The input parameters must be the following values)
 *\*\          - 0x0000 ~ 0xFFFF
 *\*\return  none
@@ -1525,10 +1605,12 @@ void USART_IdleFrameWidthSet(USART_Module* USARTx,uint32_t Width)
 *\*\          - USART2
 *\*\          - USART3
 *\*\          - USART4
+*\*\          - USART9
 *\*\          - UART5
 *\*\          - UART6
 *\*\          - UART7
 *\*\          - UART8
+*\*\          - UART10
 *\*\param  Width:(The input parameters must be the following values)
 *\*\          - 0x00000000 ~ 0x0FFFFFFF
 *\*\return  none
@@ -1537,4 +1619,36 @@ void USART_CfgRTOWidth(USART_Module* USARTx,uint32_t Width)
 {
     USARTx->RTO = Width;
 }
+
+/**
+*\*\name    USART_FirstByteDelayFixSet
+*\*\fun     First byte delay fixed enable or disable.
+*\*\param   USARTx (The input parameters must be the following values):
+*\*\          - USART1
+*\*\          - USART2
+*\*\          - USART3
+*\*\          - USART4
+*\*\          - USART9
+*\*\          - UART5
+*\*\          - UART6
+*\*\          - UART7
+*\*\          - UART8
+*\*\          - UART10
+*\*\param  Cmd:(The input parameters must be the following values)
+*\*\          - ENABLE
+*\*\          - DISABLE 
+*\*\return  none
+**/
+void USART_FirstByteDelayFixSet(USART_Module* USARTx,FunctionalState Cmd)
+{
+    if(Cmd == ENABLE)
+    {
+        USARTx->CTRL1 &= CTRL1_TEDEN_DISABLE;
+    }
+    else
+    {
+        USARTx->CTRL1 |= CTRL1_TEDEN_ENABLE;
+    }
+}
+
 

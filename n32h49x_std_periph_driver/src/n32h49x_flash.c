@@ -106,7 +106,7 @@ uint8_t FLASH_GetLatency(void)
 *\*\            - FLASH_PrefetchBuf_EN      
 *\*\            - FLASH_PrefetchBuf_DIS
 *\*\return  none
-*\*\note  Only one of I-cache and Prefetch can be enabled.
+*\*\note  Prefetch feature must be disabled for this bit.
 **/
 void FLASH_PrefetchBufSet(uint32_t FLASH_PrefetchBuf)
 {
@@ -148,7 +148,6 @@ void FLASH_iCacheRST(uint32_t Bank)
 *\*\            - FLASH_iCache_EN FLASH iCache Enable      
 *\*\            - FLASH_iCache_DIS FLASH iCache Disable
 *\*\return  none
-*\*\note  Only one of I-cache and Prefetch can be enabled.
 **/
 void FLASH_iCacheCmd(uint32_t Bank, uint32_t FLASH_iCache)
 {
@@ -325,8 +324,8 @@ FlagStatus OB_GetLockStatus(void)
 *\*\            - FLASH_ERR_PV   Programmer Verification Error
 *\*\            - FLASH_ERR_EV   Erase Verification Error
 *\*\            - FLASH_ERR_ADD  FLASH address error
-*\*\note    If FLASH is in single bank mode,Page_Address must be a multiple of 0x2000;
-*\*\        If FLASH is in dual bank mode,Page_Address must be a multiple of 0x4000.
+*\*\note    If FLASH is in single bank mode,Page_Address must be a multiple of 0x4000;
+*\*\        If FLASH is in dual bank mode,Page_Address must be a multiple of 0x2000.
 **/
 FLASH_STS FLASH_EraseOnePage(uint32_t Page_Address)
 {
@@ -863,6 +862,9 @@ FLASH_STS FLASH_ProgramOB_RRDC(uint32_t option_byte_rpd1, uint32_t option_byte_r
 *\*\param   option_byte2_FlashBoot :(The input parameters must be the following values)
 *\*\            - FLASH_OB2_FLASHBOOT_SET Main flash forward section boot
 *\*\            - FLASH_OB2_FLASHBOOT_CLR Main flash back part boot
+*\*\param   option_byte2_DAC :(The input parameters must be the following values)
+*\*\            - FLASH_OB2_DAC_SET System reset, DAC voltage value maintained
+*\*\            - FLASH_OB2_DAC_CLR System reset, DAC voltage value not maintained
 *\*\param   option_byte2_BOR :(The input parameters must be the following values)
 *\*\            - BOR_LEVEL_1_6V Reset level threshold 1.6V (Up 1.66V / Down 1.62V)
 *\*\            - BOR_LEVEL_2_0V Reset level threshold 2.0V (Up 2.1V / Down 2.0V)
@@ -883,7 +885,8 @@ FLASH_STS FLASH_ProgramOB_RRDC(uint32_t option_byte_rpd1, uint32_t option_byte_r
 FLASH_STS FLASH_ProgramOB_U1U2(uint32_t option_byte_iwdg, uint32_t option_byte_stop,\
     uint32_t option_byte_stdby, uint32_t option_byte_iwdg_stop, uint32_t option_byte_iwdg_stdby,\
     uint32_t option_byte_iwdg_sleep,uint32_t option_byte2_nBOOT0, uint32_t option_byte2_nBOOT1,\
-    uint32_t option_byte2_nSWBOOT0, uint32_t option_byte2_FlashBoot,uint32_t option_byte2_BOR)
+    uint32_t option_byte2_nSWBOOT0, uint32_t option_byte2_FlashBoot,uint32_t option_byte2_DAC,\
+    uint32_t option_byte2_BOR)
 {
     FLASH_STS status_value = FLASH_EOP;
     uint32_t  user_user2_value;
@@ -893,7 +896,7 @@ FLASH_STS FLASH_ProgramOB_U1U2(uint32_t option_byte_iwdg, uint32_t option_byte_s
     user_user2_value = (option_byte_iwdg | option_byte_stop | option_byte_stdby |\
         option_byte_iwdg_stop | option_byte_iwdg_stdby | option_byte_iwdg_sleep) |\
         ((option_byte2_nBOOT0 | option_byte2_nBOOT1 | option_byte2_nSWBOOT0 |\
-        option_byte2_FlashBoot | (option_byte2_BOR << 5)) << 16);
+        option_byte2_FlashBoot | option_byte2_DAC | (option_byte2_BOR << 5)) << 16);
 
     /* Get the actual read protection L2 Option Byte value */
     if (FLASH_GetReadOutProtectionL2STS() != RESET)

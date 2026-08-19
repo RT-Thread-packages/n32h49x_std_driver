@@ -236,6 +236,10 @@ typedef struct
 #define CTRL1_RCVWU_SET             ((uint32_t)USART_CTRL1_RCVWU) 
 #define CTRL1_RCVWU_RESET           ((uint32_t)(~USART_CTRL1_RCVWU))
 
+/* USART First byte delay fixed enable */
+#define CTRL1_TEDEN_ENABLE        ((uint32_t)USART_CTRL1_TEDEN)
+#define CTRL1_TEDEN_DISABLE       ((uint32_t)(~USART_CTRL1_TEDEN))
+
 /** USART_LIN_Break_Detection_Length **/
 #define CTRL2_LINBDL_MASK           ((uint32_t)(~USART_CTRL2_LINBDL)) 
 #define USART_LINBDL_10B            ((uint32_t)USART_REG_BIT_MASK)
@@ -356,6 +360,7 @@ void USART_ClrFIFO(USART_Module* USARTx);
 void USART_FIFOModeSet(USART_Module* USARTx,FunctionalState Cmd);
 void USART_IdleFrameWidthSet(USART_Module* USARTx,uint32_t Width);
 void USART_CfgRTOWidth(USART_Module* USARTx,uint32_t Width);
+void USART_FirstByteDelayFixSet(USART_Module* USARTx,FunctionalState Cmd);
 
 
 #ifdef __cplusplus

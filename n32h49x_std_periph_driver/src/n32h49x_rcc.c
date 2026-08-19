@@ -73,8 +73,8 @@ void RCC_DeInit(void)
     /* Wait system clock changed to HSI */
     while((RCC->CFG & RCC_CFG_SCLKSTS) != RCC_CFG_SCLKSTS_HSI);
     
-    /* Reset SCLKSW, AHBPRE, APB1PRES, APB2PRES and MCOPLLSEL bits */
-    RCC->CFG &= (uint32_t)0x33F001FFU;
+    /* Reset SCLKSW, AHBPRE, APB1PRES, APB2PRES bits */
+    RCC->CFG &= (uint32_t)0xC7F081FFU;
 
     /* Reset HSEEN, HSECSSEN, HSEBP and PLLEN bits */
     RCC->CTRL &= (uint32_t)0xFFFFFF2EU;
@@ -1573,8 +1573,8 @@ void RCC_ConfigLse(uint32_t RCC_LSE)
     }   
     else if (RCC_LSE == RCC_LSE_BYPASS)
     {
-        /* Set LSEBP and LSEEN bits */
-        temp_value |= RCC_LSE_BYPASS | RCC_LSE_ENABLE;
+        /* Set LSEBP bits */
+        temp_value |= RCC_LSE_BYPASS;
     }
     else
     {

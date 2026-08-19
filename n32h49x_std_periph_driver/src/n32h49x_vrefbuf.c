@@ -56,6 +56,8 @@
 
 /** VREFBUF Driving Functions Declaration **/ 
 
+#define VREFBUF_TRIM                ((uint32_t)0x40010000U + 0x30)
+
 /**
 *\*\name    VREFBUF_SetVoltageScale.
 *\*\fun     Set the Voltage reference scale.
@@ -68,6 +70,28 @@
 void VREFBUF_SetVoltageScale(uint32_t Scale)
 {
     uint32_t tempreg;
+    
+    RCC_EnableAPB1PeriphClk( RCC_APB1_PERIPHEN_PWR, ENABLE); 
+    PWR->RESERVED5 &= 0xFFFFF7FF;
+    
+    tempreg = *(uint32_t *)VREFBUF_TRIM;
+    tempreg &= 0xFFFFF0FFU;
+    
+    if(VREFBUF_VOLTAGE_SCALE_2_9V == Scale)
+    {
+        tempreg |= ((uint32_t)(*((__IO uint8_t*)0x1FFFC2C1U) & 0xF0U) << 4U);
+    }
+    else if(VREFBUF_VOLTAGE_SCALE_2_5V == Scale)
+    {
+        tempreg |= ((uint32_t)(*((__IO uint8_t*)0x1FFFC2C0U) & 0x0FU) << 8U);
+    }
+    else
+    {
+        tempreg |= ((uint32_t)(*((__IO uint8_t*)0x1FFFC2C1U) & 0x0FU) << 8U);
+    }
+    
+    *(uint32_t *)VREFBUF_TRIM = tempreg;
+    
     /* Get the old register value */
     tempreg = RCC->VREFCTRL;
     /* Clear vrefbuf voltage scale select bits */
